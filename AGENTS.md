@@ -19,8 +19,9 @@ Ainda não há testes nem lint configurados.
 
 ## Estrutura
 
-- `app/layout.js`: layout raiz (`lang="pt-BR"`) e metadados, com o título "Nomes"
-- `app/page.js`: página inicial, uma lista com três nomes
+- `app/layout.js`: layout raiz (`lang="pt-BR"`) e metadados, com o título "Em construção"
+- `app/page.js`: página "Em construção", com o total de conteúdos do TabNews lido da API pública a cada acesso
+- `app/confetti.js`: componente cliente da animação de confete (`react-confetti`)
 - `app/globals.css`: estilos globais
 
 ## Estado atual

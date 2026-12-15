@@ -6,11 +6,39 @@ body {
   align-items: center;
   font-family: Arial, Helvetica, sans-serif;
 }
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+main {
+  max-width: 40rem;
+  padding: 2rem;
   text-align: center;
-  font-size: 4rem;
-  text-transform: uppercase;
+  line-height: 1.5;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 8vw, 4rem);
+  line-height: 1.1;
+}
+.message {
+  font-size: 1.25rem;
+}
+.total {
+  display: block;
+  font-size: 3rem;
+  line-height: 1.2;
+}
+.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  background: #1f2328;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+}
+.button:hover {
+  background: #424a53;
+}
+.button:focus-visible {
+  outline: 3px solid #0969da;
+  outline-offset: 3px;
 }
