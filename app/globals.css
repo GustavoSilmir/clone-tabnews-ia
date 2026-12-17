@@ -20,6 +20,10 @@ h1 {
 .message {
   font-size: 1.25rem;
 }
+/* Reserva a altura do total já carregado, para a página não pular quando ele chega. */
+.total-contents {
+  min-height: 5.1rem;
+}
 .total {
   display: block;
   font-size: 3rem;
