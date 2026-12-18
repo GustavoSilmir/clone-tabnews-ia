@@ -14,8 +14,11 @@ Clone do [TabNews](https://www.tabnews.com.br) (site brasileiro de conteúdo e d
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
+- `npm run lint`: roda o ESLint (`eslint.config.mjs`, com `eslint-config-next/core-web-vitals` e `eslint-config-prettier`)
+- `npm run format`: formata os arquivos com o Prettier (config padrão; `.agents`, `.claude`, `skills-lock.json` e `package-lock.json` ficam de fora pelo `.prettierignore`)
+- `npm run format:check`: confere a formatação sem alterar arquivos
 
-Ainda não há testes nem lint configurados.
+Ainda não há testes configurados.
 
 ## Estrutura
 

@@ -25,7 +25,11 @@ async function TotalContents() {
   const total = await getTotalContents();
 
   if (total === null) {
-    return <p className="total-contents">Não foi possível carregar o total de conteúdos agora.</p>;
+    return (
+      <p className="total-contents">
+        Não foi possível carregar o total de conteúdos agora.
+      </p>
+    );
   }
 
   return (
@@ -45,10 +49,16 @@ export default function Page() {
         Estamos neste exato momento fazendo a empresa do Benjamin e essa empresa
         vai te ajudar a não perder tempo mais.
       </p>
-      <Suspense fallback={<p className="total-contents">Carregando o total de conteúdos…</p>}>
+      <Suspense
+        fallback={
+          <p className="total-contents">Carregando o total de conteúdos…</p>
+        }
+      >
         <TotalContents />
       </Suspense>
-      <a className="button" href="https://www.instagram.com/benjaminsilmir/">CEO da empresa</a>
+      <a className="button" href="https://www.instagram.com/benjaminsilmir/">
+        CEO da empresa
+      </a>
     </main>
   );
 }

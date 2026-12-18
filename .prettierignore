@@ -1,0 +1,5 @@
+# Skills de agentes vendorizadas (verificadas por hash em skills-lock.json)
+.agents
+.claude
+skills-lock.json
+package-lock.json
