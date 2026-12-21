@@ -20,6 +20,8 @@ Clone do [TabNews](https://www.tabnews.com.br) (site brasileiro de conteúdo e d
 
 O `npm install` ativa, pelo script `prepare`, o hook de pre-commit do Husky (`.husky/pre-commit`), que roda o lint-staged nos arquivos em stage: `eslint --fix --max-warnings=0` e `prettier --write` nos `.js`/`.jsx`/`.mjs`/`.cjs`, e `prettier --write --ignore-unknown` nos demais. As correções automáticas entram no commit; erros de lint, avisos do ESLint e arquivos que o Prettier não consegue ler bloqueiam o commit. A configuração do lint-staged fica no `package.json`.
 
+Nos pull requests, o workflow do GitHub Actions `.github/workflows/linting.yaml` roda `npm run lint -- --max-warnings=0` e `npm run format:check` em jobs separados ("ESLint" e "Prettier"), com o Node LTS.
+
 Ainda não há testes configurados.
 
 ## Estrutura
