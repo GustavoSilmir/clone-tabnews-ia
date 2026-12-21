@@ -18,6 +18,8 @@ Clone do [TabNews](https://www.tabnews.com.br) (site brasileiro de conteúdo e d
 - `npm run format`: formata os arquivos com o Prettier (config padrão; `.agents`, `.claude`, `skills-lock.json` e `package-lock.json` ficam de fora pelo `.prettierignore`)
 - `npm run format:check`: confere a formatação sem alterar arquivos
 
+O `npm install` ativa, pelo script `prepare`, o hook de pre-commit do Husky (`.husky/pre-commit`), que roda o lint-staged nos arquivos em stage: `eslint --fix --max-warnings=0` e `prettier --write` nos `.js`/`.jsx`/`.mjs`/`.cjs`, e `prettier --write --ignore-unknown` nos demais. As correções automáticas entram no commit; erros de lint, avisos do ESLint e arquivos que o Prettier não consegue ler bloqueiam o commit. A configuração do lint-staged fica no `package.json`.
+
 Ainda não há testes configurados.
 
 ## Estrutura
