@@ -44,7 +44,7 @@ export default function Page() {
   return (
     <main>
       <Confetti />
-      <h1>Em contrução</h1>
+      <h1>Em construção</h1>
       <p className="message">
         Estamos neste exato momento fazendo a empresa do Benjamin e essa empresa
         vai te ajudar a não perder tempo mais.
