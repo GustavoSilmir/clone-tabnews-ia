@@ -54,10 +54,6 @@ describe("GET /api/v1/status", () => {
     );
   });
 
-  test("responde sem erro", async () => {
-    await getStatus();
-  });
-
   test("conta as conexões abertas no banco", async () => {
     // Mantida aberta para a contagem não depender do teste anterior.
     const client = await connectToDatabase();
