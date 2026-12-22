@@ -48,7 +48,7 @@ describe("GET /api/v1/status", () => {
     const { database } = body.dependencies;
 
     expect(database.version).toMatch(/^\d+\.\d+$/);
-    expect(version.rows[0].server_version.split(" ")[0]).toBe(database.version);
+    expect(database.version).toBe(version.rows[0].server_version.split(" ")[0]);
     expect(database.max_connections).toBe(
       Number(maxConnections.rows[0].max_connections),
     );
