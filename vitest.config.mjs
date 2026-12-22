@@ -1,5 +1,9 @@
 import { defineConfig } from "vitest/config";
 
+// Credenciais do banco local, para os testes e para o `next start` que eles sobem.
+// Variáveis já definidas no ambiente têm prioridade sobre as do arquivo.
+process.loadEnvFile(new URL(".env.development", import.meta.url));
+
 export default defineConfig({
   test: {
     include: ["tests/**/*.test.mjs"],

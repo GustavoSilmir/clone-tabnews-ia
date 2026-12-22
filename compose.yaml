@@ -1,0 +1,17 @@
+services:
+  database:
+    image: postgres:19.0
+    env_file: .env.development
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # A partir do Postgres 18, o volume fica em /var/lib/postgresql, e não em .../data
+      - database-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  database-data:
