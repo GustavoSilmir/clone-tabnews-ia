@@ -26,7 +26,9 @@ Clone do [TabNews](https://www.tabnews.com.br) (site brasileiro de conteúdo e d
 - `docker compose up -d --wait`: sobe o Postgres local e espera ele aceitar conexões
 - `docker compose down`: para o Postgres e mantém os dados (com `-v`, apaga também os dados)
 
-O Postgres local (`compose.yaml`) atende em `localhost:5432` e lê as credenciais do `.env.development`, que o Next.js também carrega no `npm run dev`. O `npm start` não carrega esse arquivo: nele, as variáveis `POSTGRES_*` precisam vir do ambiente. Usuário, senha e nome do banco só são aplicados quando o volume é criado: para trocá-los depois, recrie o banco com `docker compose down -v`, o que apaga os dados.
+O Postgres local (`compose.yaml`) atende em `localhost:5432` e lê as credenciais do `.env.development`, que o Next.js também carrega no `npm run dev`. O `npm start` não carrega esse arquivo: nele, a `DATABASE_URL` ou as variáveis `POSTGRES_*` precisam vir do ambiente. Usuário, senha e nome do banco só são aplicados quando o volume é criado: para trocá-los depois, recrie o banco com `docker compose down -v`, o que apaga os dados.
+
+Quando a `DATABASE_URL` existe, ela tem prioridade sobre as variáveis `POSTGRES_*`, inclusive nos testes. Com ela, a conexão usa SSL e valida o certificado; para um banco sem SSL, acrescente `?sslmode=disable` à URL. No Preview da Vercel, a `DATABASE_URL` aponta para um Postgres do Neon.
 
 O `npm install` ativa, pelo script `prepare`, o hook de pre-commit do Husky (`.husky/pre-commit`), que roda o lint-staged nos arquivos em stage: `eslint --fix --max-warnings=0` e `prettier --write` nos `.js`/`.jsx`/`.mjs`/`.cjs`, e `prettier --write --ignore-unknown` nos demais. As correções automáticas entram no commit; erros de lint, avisos do ESLint e arquivos que o Prettier não consegue ler bloqueiam o commit. A configuração do lint-staged fica no `package.json`.
 
@@ -41,7 +43,7 @@ Os testes ficam em `tests/` e fazem requisições HTTP reais ao build de produç
 - `app/confetti.js`: componente cliente da animação de confete (`react-confetti`)
 - `app/globals.css`: estilos globais
 - `app/api/v1/status/route.js`: `GET /api/v1/status`, com a data e a hora atuais e a versão, o máximo de conexões e as conexões abertas do banco; responde 503 se o banco não atender
-- `infra/database.js`: pool de conexões com o Postgres (`pg`) e a função `query`
+- `infra/database.js`: pool de conexões com o Postgres (`pg`) configurado pela `DATABASE_URL` ou pelas variáveis `POSTGRES_*`, e a função `query`
 - `compose.yaml`: serviço `database`, com o Postgres local
 - `.env.development`: credenciais do Postgres local
 - `tests/pages.test.mjs`: testa que a home responde 200 com "Em construção" e que um endereço inexistente responde 404
