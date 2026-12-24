@@ -21,7 +21,7 @@ Clone do [TabNews](https://www.tabnews.com.br) (site brasileiro de conteúdo e d
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
-- `npm run lint`: roda o ESLint (`eslint.config.mjs`, com `eslint-config-next/core-web-vitals`, `eslint-config-prettier` e, nos arquivos `tests/**/*.test.mjs`, as regras recomendadas do `@vitest/eslint-plugin`)
+- `npm run lint`: roda o ESLint (`eslint.config.mjs`, com `js/recommended` do `@eslint/js`, `eslint-config-next/core-web-vitals`, `eslint-config-prettier` e, nos arquivos `tests/**/*.test.mjs`, as regras recomendadas do `@vitest/eslint-plugin`; em toda a pasta `tests/`, `vitest/no-restricted-vi-methods` bloqueia mocks, como `vi.mock`, `vi.fn` e `vi.spyOn`)
 - `npm run format`: formata os arquivos com o Prettier (config padrão; `.agents`, `.claude`, `skills-lock.json` e `package-lock.json` ficam de fora pelo `.prettierignore`)
 - `npm run format:check`: confere a formatação sem alterar arquivos
 - `npm test`: sobe o Postgres local, faz o build de produção e roda os testes do Vitest (`vitest.config.mjs`) contra ele
@@ -36,7 +36,7 @@ O `npm install` ativa, pelo script `prepare`, o hook de pre-commit do Husky (`.h
 
 Nos pull requests, o workflow do GitHub Actions `.github/workflows/linting.yaml` roda `npm run lint -- --max-warnings=0` e `npm run format:check` em jobs separados ("ESLint" e "Prettier"), e o `.github/workflows/tests.yaml` roda `npm test` (job "Vitest"), todos com a versão do Node.js definida no `package.json`.
 
-Os testes ficam em `tests/` e fazem requisições HTTP reais ao build de produção. O `tests/global-setup.mjs` sobe o `next start` numa porta livre antes dos testes e desliga o servidor no fim, mesmo quando algum teste falha. O `vitest.config.mjs` carrega o `.env.development`, então os testes e o servidor usam o Postgres local, inclusive no GitHub Actions. O `npx vitest run` sozinho só serve quando o banco está no ar e já existe um build atualizado em `.next`. A home espera a API pública do TabNews (até 8 s), então o `testTimeout` é de 20 s.
+Os testes ficam em `tests/` e fazem requisições HTTP reais ao build de produção. O `tests/global-setup.mjs` sobe o `next start` numa porta livre antes dos testes e desliga o servidor no fim, mesmo quando algum teste falha. O `vitest.config.mjs` carrega o `.env.development`, então os testes e o servidor usam o Postgres local, inclusive no GitHub Actions. O `npx vitest run` sozinho só serve quando o banco está no ar e já existe um build atualizado em `.next`. A home espera a API pública do TabNews (até 8 s), então o `testTimeout` é de 20 s. Com o `expect.requireAssertions` ativo, um teste que termina sem executar nenhum `expect` falha.
 
 ## Estrutura
 
