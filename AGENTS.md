@@ -12,6 +12,7 @@ Clone do [TabNews](https://www.tabnews.com.br) (site brasileiro de conteúdo e d
 ## Regras
 
 - Toda rota (página ou API) precisa de um teste E2E em `tests/`, que faz requisições HTTP ao servidor de verdade e usa o banco de verdade, sem mocks. A rota e o teste entram na mesma mudança.
+- Siga o GitHub Flow: nunca faça commit direto na `main`. Atualize a `main` local (`git switch main && git pull --ff-only`), crie a branch a partir dela e abra um pull request para a `main`. Depois do merge, apague a branch local e a remota.
 
 ## Comandos
 
