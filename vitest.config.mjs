@@ -10,5 +10,7 @@ export default defineConfig({
     globalSetup: ["tests/global-setup.mjs"],
     // A home espera a API do TabNews (até 8 s) antes de terminar a resposta.
     testTimeout: 20_000,
+    // Falha o teste que termina sem executar nenhum `expect`.
+    expect: { requireAssertions: true },
   },
 });
