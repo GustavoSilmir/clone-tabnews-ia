@@ -6,6 +6,7 @@ Clone do [TabNews](https://www.tabnews.com.br) (site brasileiro de conteúdo e d
 
 - Next.js 16 (App Router) e React 19
 - JavaScript puro, sem TypeScript
+- Node.js 26, fixado no `engines.node` do `package.json` (lido pelo CI) e no `.nvmrc` (lido pelo `nvm use`); ao trocar a versão, altere os dois
 - npm
 - PostgreSQL 19.0 no Docker, só para o ambiente local
 
@@ -33,7 +34,7 @@ Quando a `DATABASE_URL` existe, ela tem prioridade sobre as variáveis `POSTGRES
 
 O `npm install` ativa, pelo script `prepare`, o hook de pre-commit do Husky (`.husky/pre-commit`), que roda o lint-staged nos arquivos em stage: `eslint --fix --max-warnings=0` e `prettier --write` nos `.js`/`.jsx`/`.mjs`/`.cjs`, e `prettier --write --ignore-unknown` nos demais. As correções automáticas entram no commit; erros de lint, avisos do ESLint e arquivos que o Prettier não consegue ler bloqueiam o commit. A configuração do lint-staged fica no `package.json`.
 
-Nos pull requests, o workflow do GitHub Actions `.github/workflows/linting.yaml` roda `npm run lint -- --max-warnings=0` e `npm run format:check` em jobs separados ("ESLint" e "Prettier"), e o `.github/workflows/tests.yaml` roda `npm test` (job "Vitest"), todos com o Node LTS.
+Nos pull requests, o workflow do GitHub Actions `.github/workflows/linting.yaml` roda `npm run lint -- --max-warnings=0` e `npm run format:check` em jobs separados ("ESLint" e "Prettier"), e o `.github/workflows/tests.yaml` roda `npm test` (job "Vitest"), todos com a versão do Node.js definida no `package.json`.
 
 Os testes ficam em `tests/` e fazem requisições HTTP reais ao build de produção. O `tests/global-setup.mjs` sobe o `next start` numa porta livre antes dos testes e desliga o servidor no fim, mesmo quando algum teste falha. O `vitest.config.mjs` carrega o `.env.development`, então os testes e o servidor usam o Postgres local, inclusive no GitHub Actions. O `npx vitest run` sozinho só serve quando o banco está no ar e já existe um build atualizado em `.next`. A home espera a API pública do TabNews (até 8 s), então o `testTimeout` é de 20 s.
 
